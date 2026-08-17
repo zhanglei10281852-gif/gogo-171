@@ -58,7 +58,10 @@ func (f *Frame) Has(variable string) bool {
 // caller is handed its own copy, because that order is what the margins, the
 // weights and the crosstab rows are all lined up on.
 func (f *Frame) Levels(variable string) []string {
-	return f.levels[variable]
+	held := f.levels[variable]
+	out := make([]string, len(held))
+	copy(out, held)
+	return out
 }
 
 // LevelCount is how many levels a variable has.
